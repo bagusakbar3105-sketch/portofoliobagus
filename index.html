@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Bagus Akbar Prasetya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-weight: bold;
+            color: #5b21b6; /* Purple color from your reference */
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links li a:hover {
+            color: #5b21b6;
+        }
+
+        /* Container for sections */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .hero-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%; /* Makes it circular, adjust if you want square */
+            object-fit: cover;
+            border: 5px solid #f0f0f0;
+        }
+        .hero-text h4 {
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+        .hero-text h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .hero-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        .btn-black {
+            background-color: #000;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-black:hover {
+            background-color: #333;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #000;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Grid Layouts for About & Experience */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .info-box h3 {
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-box ul {
+            list-style-position: inside;
+            color: #555;
+        }
+
+        /* Portfolio Slider */
+        .slider-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            width: 100%;
+            padding: 20px 0;
+            background: #f9f9f9;
+        }
+        .slide-track {
+            display: inline-block;
+            animation: slide 15s linear infinite;
+        }
+        .slide-track:hover {
+            animation-play-state: paused; /* Pauses when you hover over it */
+        }
+        .slide-track img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            margin: 0 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        @keyframes slide {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Education & Logos */
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+        .logos a img {
+            width: 150px;
+            transition: transform 0.3s;
+        }
+        .logos a img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Dark Footer (From 2nd Image) */
+        footer {
+            background-color: #0f172a;
+            color: #fff;
+            padding: 50px 50px 20px 50px;
+            margin-top: 50px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .footer-col h2 {
+            margin-bottom: 15px;
+        }
+        .footer-col h4 {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+        .footer-col p, .footer-col ul {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+        .social-icons a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #8b5cf6;
+        }
+
+        /* Back to Top Button */
+        #backToTopBtn {
+            display: none; 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            z-index: 99; 
+            border: none; 
+            outline: none; 
+            background-color: #8b5cf6; 
+            color: white; 
+            cursor: pointer; 
+            padding: 15px; 
+            border-radius: 50%; 
+            font-size: 18px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+        #backToTopBtn:hover {
+            background-color: #7c3aed; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">bagusakbar</div>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Saya</a></li>
+            <li><a href="#pengalaman">Pengalaman</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+        </ul>
+    </nav>
+
+    <section id="beranda" class="container hero">
+        <img src="profile.jpg" alt="Bagus Akbar Prasetya" class="hero-img">
+        <div class="hero-text">
+            <h4>Halo. Perkenalkan, saya</h4>
+            <h1>BAGUS AKBAR PRASETYA</h1>
+            <p>Seorang Designer Grafik yang haus akan pengalaman.</p>
+            <a href="https://wa.me/628972518975" target="_blank" class="btn-black">Hubungi saya!</a>
+        </div>
+    </section>
+
+    <section id="tentang" class="container">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="grid-2">
+            <div class="info-box">
+                <h3>Graphic Design & Lulusan DKV</h3>
+                <p>Siswa jurusan Desain Komunikasi Visual (DKV) di SMAN 5 Kota Bekasi. Saya memiliki minat dalam bidang desain grafis, editing konten, dan media sosial. Saya senang menciptakan desain yang menarik, kreatif, dan sesuai dengan kebutuhan pelanggan.</p>
+            </div>
+            <div class="info-box">
+                <h3>Keahlian & Tools Design</h3>
+                <ul>
+                    <li>Desain poster dan banner</li>
+                    <li>Konten media sosial</li>
+                    <li>Branding dasar</li>
+                    <li>Editing foto dan video</li>
+                    <li>UI/UX dasar</li>
+                    <li>Canva</li>
+                    <li>Adobe Photoshop</li>
+                    <li>Figma</li>
+                    <li>CapCut</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="pengalaman" class="container">
+        <div class="grid-2">
+            <div class="info-box">
+                <h2 class="section-title">Pengalaman</h2>
+                <ul>
+                    <li><strong>PKL Dinas Penerangan Angkatan Udara (DispenAU)</strong></li>
+                    <li>Membuat desain untuk kebutuhan instansi.</li>
+                    <li>Mengedit foto dan konten promosi.</li>
+                    <li>Membantu pembuatan materi visual.</li>
+                    <li>Berkolaborasi dengan tim dalam berbagai proyek desain.</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h2 class="section-title">Kontak Saya</h2>
+                <p><i class="fas fa-envelope"></i> Email: bagusakbar1109@gmail.com</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: 0897 2518 975</p>
+                <p><i class="fab fa-instagram"></i> Instagram: @bagusakbar11_</p>
+                <p><i class="fab fa-linkedin"></i> LinkedIn: linkedin.com/in/bagusakbar</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="container" style="padding-bottom: 0;">
+        <h2 class="section-title">Portofolio</h2>
+    </section>
+    <div class="slider-container">
+        <div class="slide-track">
+            <img src="port1.jpg" alt="Portfolio 1">
+            <img src="port2.jpg" alt="Portfolio 2">
+            <img src="port3.jpg" alt="Portfolio 3">
+            <img src="port4.jpg" alt="Portfolio 4">
+            
+            <img src="port1.jpg" alt="Portfolio 1">
+            <img src="port2.jpg" alt="Portfolio 2">
+            <img src="port3.jpg" alt="Portfolio 3">
+            <img src="port4.jpg" alt="Portfolio 4">
+        </div>
+    </div>
+
+    <section class="container text-center">
+        <h2 class="section-title">Riwayat Pendidikan & Magang</h2>
+        <div class="logos">
+            <a href="https://sman5bekasi.sch.id/" target="_blank">
+                <img src="sman5.png" alt="SMAN 5 Bekasi">
+            </a>
+            <a href="https://tni-au.mil.id/" target="_blank">
+                <img src="dispenau.png" alt="DispenAU">
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>Bagus Akbar Prasetya</h2>
+                <p><strong>Hubungi Saya</strong></p>
+                <p>bagusakbar1109@gmail.com</p>
+                <p>Kota Bekasi</p>
+            </div>
+            <div class="footer-col">
+                </div>
+            <div class="footer-col">
+                <h4>Tautan</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Saya</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#pengalaman">Pengalaman</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="https://wa.me/628972518975" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:bagusakbar1109@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 15px;">&copy; 2024 Bagus Akbar Prasetya.</p>
+        </div>
+    </footer>
+
+    <button onclick="topFunction()" id="backToTopBtn" title="Kembali ke atas">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        let mybutton = document.getElementById("backToTopBtn");
+
+        // When the user scrolls down 300px from the top of the document, show the button
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        // When the user clicks on the button, scroll to the top of the document smoothly
+        function topFunction() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+
+</body>
+</html>
